@@ -3,66 +3,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capítulos ✨</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Navidad 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0a1a;--tx:#f4f1ff;--mut:#a9a5c4}
+:root{--red:#e0405a;--gold:#f3c969;--green:#1f6b4a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:Quicksand,system-ui,sans-serif;color:var(--tx);background:
- radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff9,transparent),
- radial-gradient(1.5px 1.5px at 85% 70%,#fff7,transparent),radial-gradient(1px 1px at 35% 80%,#fff8,transparent),
- radial-gradient(120% 80% at 50% -10%,#2a1b5e 0%,transparent 60%),var(--bg);background-size:340px 340px,260px 260px,300px 300px,220px 220px,auto,auto}
-main{max-width:640px;margin:0 auto;padding:56px 20px 70px}
-header{text-align:center;margin-bottom:38px}
-header small{letter-spacing:.35em;text-transform:uppercase;color:var(--mut);font-size:.72rem}
-h1{font:italic 500 clamp(2.2rem,9vw,3.4rem)/1.1 'Playfair Display',serif;margin:10px 0 12px;background:linear-gradient(90deg,#fff,#f5c451);-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{color:var(--mut);max-width:34ch;margin:0 auto;line-height:1.5}
-.lista{display:grid;gap:18px}
-.cap{--c:#f5c451;position:relative;display:block;min-height:150px;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid #ffffff22;
- background:linear-gradient(135deg,#ffffff10,#ffffff04);box-shadow:0 10px 30px #0006;transition:transform .25s,border-color .25s}
-.cap:hover,.cap:focus-visible{transform:translateY(-4px);border-color:var(--c);outline:none}
-.cap .foto{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
-.cap .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a1aee 25%,#0b0a1a66)}
-.cap.sinfoto .foto{background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--c) 45%,transparent),transparent 60%)}
-.cap .in{position:relative;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px;min-height:150px;justify-content:flex-end}
-.num{font:600 .72rem Quicksand;letter-spacing:.3em;text-transform:uppercase;color:var(--c)}
-.cap h2{font:italic 600 1.7rem/1.15 'Playfair Display',serif}
-.cap p{color:#d8d4ee;font-size:.92rem;line-height:1.45;max-width:36ch}
-.ico{position:absolute;right:18px;top:14px;font-size:2rem}
-.barra{height:5px;border-radius:9px;background:#ffffff1f;margin-top:10px;overflow:hidden;max-width:220px}
-.barra b{display:block;height:100%;width:0;background:var(--c);border-radius:9px;transition:width .8s}
-.prog{font-size:.75rem;color:var(--mut)}
-.cap.off{border-style:dashed;pointer-events:none;opacity:.6}
-.cap.off .ico{filter:grayscale(1)}
-footer{text-align:center;margin-top:34px;color:var(--mut);font-size:.8rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{min-height:100vh;font-family:Quicksand,system-ui,sans-serif;color:#fff;background:linear-gradient(#06182a,#0b2a2e 55%,#103a2c) fixed;overflow-x:hidden}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.luces{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;z-index:3;pointer-events:none;border-top:3px solid #0b1a14}
+.luces span{width:10px;height:15px;border-radius:50% 50% 60% 60%;margin-top:3px;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.85)}}
+main{position:relative;z-index:2;max-width:620px;margin:0 auto;padding:70px 18px 60px;text-align:center}
+.arbol{width:120px;margin:0 auto 4px;filter:drop-shadow(0 0 18px #f3c96966);cursor:pointer}
+.arbol .l{animation:tw 1.6s infinite}.arbol.off .l{opacity:.15;animation:none}
+h1{font:700 clamp(2.6rem,12vw,4rem)/1 'Mountains of Christmas',cursive;color:#fff;text-shadow:0 0 18px #e0405a99,0 3px 0 #0006}
+h1 em{color:var(--gold);font-style:normal}
+.cuenta{display:inline-block;margin:14px 0 6px;padding:8px 18px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff30;font-weight:700}
+.sub{color:#c9dcd2;margin:10px auto 26px;max-width:36ch;line-height:1.5;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.p{aspect-ratio:1;border-radius:14px;border:2px solid #ffffff2a;cursor:pointer;font:700 1.35rem 'Mountains of Christmas',cursive;color:#fff;position:relative;
+ background:repeating-linear-gradient(45deg,var(--a) 0 8px,var(--b) 8px 16px);box-shadow:0 6px 14px #0006;transition:transform .2s}
+.p:nth-child(2n){--a:#b3263f;--b:#d0405a}.p:nth-child(2n+1){--a:#17583c;--b:#1f6b4a}
+.p::after{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--gold);opacity:.85}
+.p span{position:relative;z-index:1;background:#0b1a14d0;border-radius:9px;padding:1px 8px}
+.p:not(.lock):hover{transform:translateY(-3px) rotate(-2deg)}
+.p.lock{filter:grayscale(.8) brightness(.55);cursor:not-allowed}
+.p.hoy{border-color:var(--gold);animation:pulso 1.6s infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 6px #f3c96940}}
+.p.vista span{background:var(--gold);color:#3a2300}
+.p.final{grid-column:span 5;aspect-ratio:auto;padding:16px;font-size:1.5rem}
+.nota{margin-top:20px;color:#9fb8ad;font-size:.82rem}
+.volver{display:inline-block;margin-top:26px;color:var(--gold);text-decoration:none;font-weight:700}
+dialog{border:0;background:none;margin:auto;max-width:92vw;color:#fff}
+dialog::backdrop{background:#020b14d9;backdrop-filter:blur(4px)}
+.carta{width:min(420px,92vw);padding:26px 22px 22px;border-radius:22px;background:linear-gradient(160deg,#16443a,#0c2a30);border:2px solid var(--gold);box-shadow:0 0 40px #f3c96933;text-align:center;animation:ent .35s ease}
+@keyframes ent{from{opacity:0;transform:translateY(20px) scale(.94)}}
+.carta .d{font:700 .95rem Quicksand;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.carta h2{font:700 2rem 'Mountains of Christmas',cursive;margin:4px 0 12px}
+.carta img{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-bottom:14px;border:3px solid #fff}
+.carta p{line-height:1.65;font-size:1.02rem;color:#eaf5ee}
+.carta button{margin-top:18px;padding:10px 26px;border:0;border-radius:99px;background:var(--red);color:#fff;font:700 .95rem Quicksand;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<canvas id="nieve"></canvas>
+<div class="luces" id="luces"></div>
 <main>
-  <header>
-    <small>Una historia en</small>
-    <h1>Capítulos</h1>
-    <p>Elige por dónde quieres empezar. Cada capítulo guarda algo distinto.</p>
-  </header>
-  <div class="lista" id="lista"></div>
-  <footer>Se irán agregando más capítulos con el tiempo 🤍</footer>
+  <svg class="arbol" id="arbol" viewBox="0 0 120 140" role="img" aria-label="Arbolito: toca para apagar o encender las luces">
+    <rect x="52" y="112" width="16" height="22" fill="#6b3f1d"/>
+    <polygon points="60,20 100,64 20,64" fill="#1f6b4a"/><polygon points="60,44 108,92 12,92" fill="#17583c"/><polygon points="60,68 116,118 4,118" fill="#1f6b4a"/>
+    <polygon points="60,2 64,13 76,13 66,20 70,32 60,25 50,32 54,20 44,13 56,13" fill="#f3c969"/>
+    <g class="l"><circle cx="48" cy="50" r="3.5" fill="#e0405a"/><circle cx="70" cy="58" r="3.5" fill="#f3c969"/><circle cx="38" cy="82" r="3.5" fill="#f3c969"/><circle cx="82" cy="84" r="3.5" fill="#e0405a"/><circle cx="58" cy="90" r="3.5" fill="#fff"/><circle cx="30" cy="108" r="3.5" fill="#e0405a"/><circle cx="64" cy="108" r="3.5" fill="#f3c969"/><circle cx="94" cy="108" r="3.5" fill="#fff"/></g>
+  </svg>
+  <h1>Feliz <em>Navidad</em></h1>
+  <div class="cuenta" id="cuenta"></div>
+  <p class="sub">24 puertas, una por cada día de diciembre. Cada día se abre una nueva; la última espera hasta Navidad. 🎁</p>
+  <div class="grid" id="grid"></div>
+  <p class="nota" id="nota"></p>
+  <a class="volver" href="../index.html">‹ Volver a los capítulos</a>
 </main>
-<script src="assets/chapters.js"></script>
+<dialog id="dlg"><div class="carta"><div class="d" id="dd"></div><h2 id="dt"></h2><div id="di"></div><p id="dp"></p><button onclick="dlg.close()">Cerrar 💌</button></div></dialog>
+
 <script>
-const cont=document.getElementById('lista');
-window.CAPITULOS.forEach(c=>{
-  const on=!!c.url, a=document.createElement(on?'a':'div');
-  a.className='cap'+(on?'':' off')+(c.portada?'':' sinfoto'); a.style.setProperty('--c',c.color);
-  if(on) a.href=c.url;
-  let v=[]; try{v=JSON.parse(localStorage.getItem('cap:'+c.id)||'[]')}catch(e){}
-  const pct=c.pasos?Math.min(100,Math.round(v.length/c.pasos*100)):0;
-  a.innerHTML=`<div class="foto" ${c.portada?`style="background-image:url('${c.portada}')"`:''}></div><span class="ico">${c.icono}</span>
-  <div class="in"><span class="num">Capítulo ${String(c.num).padStart(2,'0')}</span><h2>${c.titulo}</h2><p>${c.frase}</p>
-  ${on&&c.pasos?`<div class="barra"><b data-w="${pct}"></b></div><span class="prog">${v.length?`${v.length} de ${c.pasos} ${c.unidad}`:'Aún sin empezar'}</span>`:''}</div>`;
-  cont.appendChild(a);
+/* ============ EDITA AQUÍ ============ */
+const ANIO = 2026;
+const DESBLOQUEAR_TODO = false;   // true = todas las puertas abiertas (para probar)
+
+const MENSAJES = [
+ /*1*/ {
+    t:"Empezó diciembre",
+    m:"Llegó uno de los meses más bonitos del año. Ojalá diciembre te regale motivos para sonreír, momentos inolvidables y muchas cosas buenas. 🎄",
+    reto:"Dime tres cosas que te gustaría vivir antes de que termine el año."
+ },
+
+ /*2*/ {
+    t:"Un poquito de música",
+    m:"Es hora de escuchar una canción que te recuerde a mí. No vale elegir una al azar, quiero saber cuál escogiste. 🎶🤍",
+    reto:"Envíame el nombre de la canción y explícame por qué la elegiste."
+ },
+
+ /*3*/ {
+    t:"Un deseo",
+    m:"Que Dios te acompañe en cada paso, te dé tranquilidad cuando las cosas se compliquen y muchas razones para agradecer. 🙏",
+    reto:"Hoy tienes que hacer una oración por alguien que quieras mucho."
+ },
+
+ /*4*/ {
+    t:"Pequeños detalles",
+    m:"A veces, un pequeño detalle puede cambiar por completo el día de alguien. Nunca subestimes el poder de hacer sonreír. 💌",
+    reto:"Envíale un mensaje bonito a alguien que no se lo espere."
+ },
+
+ /*5*/ {
+    t:"Un viaje pendiente",
+    m:"Hay lugares que todavía no conocemos, fotografías que aún no tomamos y experiencias que esperan por nosotros. Que Italia siga siendo una bonita meta. 🇮🇹",
+    reto:"Dime qué sería lo primero que harías si mañana despertaras en Italia."
+ },
+
+ /*6*/ {
+    t:"Un abrazo",
+    m:"No todos los días son fáciles, pero siempre hay motivos para seguir. Y por si hoy necesitas uno, aquí tienes un abrazo de esos que no necesitan explicación. 🫂",
+    reto:"Describe cómo sería tu abrazo perfecto en tres palabras."
+ },
+
+ /*7*/ {
+    t:"Primera semana",
+    m:"Una semana de diciembre ya pasó. Espero que entre tantas responsabilidades también hayas encontrado tiempo para disfrutar de las pequeñas cosas. ✨",
+    reto:"Cuéntame cuál ha sido tu momento favorito de esta semana."
+ },
+
+ /*8*/ {
+    t:"Antojo navideño",
+    m:"Diciembre tiene ese encanto de reunir sabores, recuerdos y personas alrededor de una mesa. ¡Que nunca falten los buenos momentos! 🍗",
+    reto:"Dime cuál es esa comida navideña que jamás rechazarías."
+ },
+
+ /*9*/ {
+    t:"Un recordatorio",
+    m:"Por si hoy se te olvida: eres una persona valiosa, mereces cosas bonitas y tienes mucho por lo que seguir trabajando. No lo dudes. 🤍",
+    reto:"Menciona tres cosas que te gusten de ti."
+ },
+
+ /*10*/ {
+    t:"Rumbo a Italia",
+    m:"Que nunca te falten sueños que te emocionen y metas que te hagan levantarte con ganas. Algunas aventuras comienzan mucho antes de comprar el boleto. 🇮🇹",
+    reto:"Elige una ciudad de Italia y dime por qué te gustaría conocerla."
+ },
+
+ /*11*/ {
+    t:"Lucecitas",
+    m:"Así como las luces de Navidad iluminan cada rincón, ojalá siempre encuentres personas y momentos que iluminen tus días. 💡",
+    reto:"Tómale una fotografía a algo que hoy te haya parecido bonito."
+ },
+
+ /*12*/ {
+    t:"Una sonrisa",
+    m:"No sé qué tan ocupado estés hoy, pero espero que en algún momento encuentres una razón para sonreír. Y si no aparece, aquí te dejo una. 😂",
+    foto:"../Jos/coool.jpeg",
+    reto:"Mándame tu mejor sonrisa, sin repetir la fotografía."
+ },
+
+ /*13*/ {
+    t:"Un poquito de nostalgia",
+    m:"Hay personas, canciones y momentos que se quedan guardados de una manera especial. Qué bonito es recordar sin dejar de disfrutar lo que estamos viviendo. 🕯️",
+    reto:"Cuéntame un recuerdo de este año que te gustaría repetir."
+ },
+
+ /*14*/ {
+    t:"Sin prisa",
+    m:"No todo tiene que resolverse hoy. A veces también hace falta detenerse, respirar, escuchar buena música y disfrutar el momento. 🎶",
+    reto:"Dedica diez minutos a escuchar música sin mirar el teléfono."
+ },
+
+ /*15*/ {
+    t:"Cuenta regresiva",
+    m:"Cada día estamos más cerca de Navidad. Espero que este cierre de año venga cargado de buenas noticias y nuevas oportunidades. 🎁",
+    reto:"Dime qué regalo no se puede comprar y que te gustaría recibir."
+ },
+
+ /*16*/ {
+    t:"Una pequeña confesión",
+    m:"Hay conversaciones que empiezan sin importancia y terminan convirtiéndose en momentos que uno recuerda con una sonrisa. 🤭",
+    reto:"Dime qué fue lo primero que pensaste de mí cuando me conociste."
+ },
+
+ /*17*/ {
+    t:"Buena compañía",
+    m:"La vida se disfruta más cuando tenemos con quién compartir una risa, una conversación inesperada o hasta un silencio cómodo. 🤍",
+    reto:"Descríbeme en tres palabras, pero sin pensarlo demasiado."
+ },
+
+ /*18*/ {
+    t:"Una misión",
+    m:"Hoy no se permiten caras largas. La vida ya tiene suficientes pendientes como para no regalarnos también un ratito de alegría. 😄",
+    reto:"Haz algo que te haga reír y luego cuéntame qué fue."
+ },
+
+ /*19*/ {
+    t:"Baja la velocidad",
+    m:"No siempre se trata de llegar rápido, también importa disfrutar el camino. No te olvides de vivir mientras persigues tus metas. 🌿",
+    reto:"Dime algo que normalmente haces con prisa y que hoy podrías disfrutar más despacio."
+ },
+
+ /*20*/ {
+    t:"Hojas nuevas",
+    m:"Que lo difícil de este año se convierta en aprendizaje y que lo bonito se quede contigo. Siempre hay oportunidad de comenzar de nuevo. 🌟",
+    reto:"Escribe algo que quieras dejar atrás antes de recibir el nuevo año."
+ },
+
+ /*21*/ {
+    t:"Faltan poquitos días",
+    m:"La Navidad ya casi llega. Que nunca te falten motivos para abrazar fuerte, agradecer sinceramente y disfrutar a quienes tienes cerca. 🤗",
+    reto:"¿A quién le darías el abrazo más largo esta Navidad?"
+ },
+
+ /*22*/ {
+    t:"Gracias",
+    m:"Hay personas que, sin hacer demasiado, consiguen dejar momentos bonitos en nuestros días. Gracias por formar parte de algunos de ellos. 🤍",
+    reto:"Dime algo de nuestras conversaciones que recuerdes con cariño."
+ },
+
+ /*23*/ {
+    t:"Un día para agradecer",
+    m:"Mañana es Nochebuena. Antes de que llegue la celebración, recuerda todo lo que superaste, lo que aprendiste y las bendiciones que recibiste. 🙏",
+    reto:"Menciona tres cosas por las que estás agradecido este año."
+ },
+
+ /*24*/ {
+    t:"Nochebuena",
+    m:"Que Dios bendiga tu hogar, cuide a tu familia y llene tu corazón de paz. Que esta noche esté rodeada de amor, unión y momentos que merezcan quedarse en la memoria. 🌙✨",
+    foto:"../Jos/vatidos.jpeg",
+    reto:"Hoy tienes una misión: abrazar a tu familia y decirles cuánto los quieres."
+ },
+
+ /*25*/ {
+    t:"¡Feliz Navidad!",
+    m:"Que esta Navidad te encuentre con el corazón tranquilo, rodeado de cariño y con muchos sueños por cumplir. Te deseo salud, felicidad, nuevas aventuras y muchísimas razones para sonreír. Que Dios te bendiga hoy y siempre. 🎄🎁🤍",
+    reto:"Pide un deseo para el próximo año y compártelo conmigo. ¡Feliz Navidad!"
+ }
+];
+
+/* ==================================== */
+
+
+const $=id=>document.getElementById(id), hoy=new Date();
+let vistas=[]; try{vistas=JSON.parse(localStorage.getItem('cap:navidad')||'[]')}catch(e){}
+const dia = hoy.getFullYear()>ANIO ? 99 : (hoy.getFullYear()===ANIO && hoy.getMonth()===11 ? hoy.getDate() : 0);
+const abierta=n=>DESBLOQUEAR_TODO||dia>=n;
+
+// luces
+['#e0405a','#f3c969','#4fd18b','#6cb6ff'].forEach(()=>{});
+$('luces').innerHTML=Array.from({length:18},(_,i)=>`<span style="--c:${['#e0405a','#f3c969','#4fd18b','#6cb6ff'][i%4]};animation-delay:${(i%5)*.35}s"></span>`).join('');
+// árbol
+$('arbol').onclick=()=>$('arbol').classList.toggle('off');
+// cuenta regresiva
+const dias=Math.round((new Date(hoy.getFullYear(),11,25)-new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()))/864e5);
+$('cuenta').textContent = dias>1?`Faltan ${dias} días para Navidad 🎅`: dias===1?'¡Mañana es Navidad! 🎅': dias===0?'¡Hoy es Navidad! 🎁':'¡Que la Navidad siga contigo! ✨';
+// puertas
+const grid=$('grid');
+MENSAJES.forEach((_,i)=>{
+  const n=i+1, b=document.createElement('button');
+  b.className='p'+(n===25?' final':'')+(abierta(n)?'':' lock')+(n===dia?' hoy':'')+(vistas.includes(n)?' vista':'');
+  b.innerHTML=`<span>${abierta(n)?(n===25?'🎄 25 · Navidad':n):'🔒'}</span>`; b.setAttribute('aria-label',`Puerta ${n}`);
+  b.onclick=()=>abrir(n,b); grid.appendChild(b);
 });
-requestAnimationFrame(()=>document.querySelectorAll('.barra b').forEach(b=>b.style.width=b.dataset.w+'%'));
+$('nota').textContent = DESBLOQUEAR_TODO?'':(dia===0?'Las puertas se abren a partir del 1 de diciembre.':dia<25?`Hoy es ${dia} de diciembre: la puerta ${Math.min(dia+1,25)} se abre mañana.`:'');
+function abrir(n,b){
+  if(!abierta(n)){ b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260}); return; }
+  const d=MENSAJES[n-1];
+  $('dd').textContent=n===25?'Regalo final':'Día '+n; $('dt').textContent=d.t; $('dp').textContent=d.m;
+  $('di').innerHTML=d.foto?`<img src="${d.foto}" alt="">`:''; $('dlg').showModal();
+  if(!vistas.includes(n)){vistas.push(n); b.classList.add('vista'); try{localStorage.setItem('cap:navidad',JSON.stringify(vistas))}catch(e){}}
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// nieve
+const cv=$('nieve'),cx=cv.getContext('2d');let W,H;
+const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};fit();addEventListener('resize',fit);
+const f=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.4,s:Math.random()*Math.PI*2}));
+(function nev(){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';f.forEach(p=>{p.y+=p.v;p.s+=.01;p.x+=Math.sin(p.s)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}cx.globalAlpha=.4+p.r/4;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(nev)})();
 </script>
+<script src="../assets/chapterbar.js" data-cap="navidad" data-nombre="Navidad"></script>
 </body>
 </html>
